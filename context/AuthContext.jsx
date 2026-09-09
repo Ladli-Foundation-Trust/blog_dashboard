@@ -11,6 +11,8 @@ const protectedRoutes = [
   '/blog/all-blogs',
   '/press-releases',
   '/press-releases/create-press-release',
+  '/cuet-enrollments',
+  '/school-coordinators',
 ];
 
 const publicOnlyRoutes = ['/login'];

@@ -28,7 +28,7 @@ const Page = ({ searchParams }) => {
       errors.password = 'Password is required';
     } else if (
       !/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/.test(
-        password
+        password,
       )
     ) {
       errors.password =
@@ -53,7 +53,7 @@ const Page = ({ searchParams }) => {
       const res = await axios.post(
         '/user/login',
         { email, password },
-        { withCredentials: true }
+        { withCredentials: true },
       );      
 
       sessionStorage.setItem('access_token', res.data.accessToken);

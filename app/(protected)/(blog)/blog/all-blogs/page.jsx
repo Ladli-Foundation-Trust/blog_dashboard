@@ -80,7 +80,7 @@ const Page = () => {
                   <TableRow key={blog._id}>
                     <TableCell className="font-medium">{index + 1}</TableCell>
                     <TableCell>{blog.title}</TableCell>
-                    <TableCell>{blog.author.fullName}</TableCell>
+                    <TableCell>{blog?.author?.fullName}</TableCell>
                     <TableCell>
                       {blog.isPublished ? 'Active' : 'Not Active'}
                     </TableCell>

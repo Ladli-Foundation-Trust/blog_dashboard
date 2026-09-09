@@ -1,6 +1,14 @@
 'use client';
 
-import { FileText, Home, LogOut, Newspaper, PenLine } from 'lucide-react';
+import {
+  FileText,
+  GraduationCap,
+  Home,
+  LogOut,
+  Newspaper,
+  PenLine,
+  Users,
+} from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React from 'react';
@@ -24,6 +32,24 @@ const Navbar = () => {
       label: 'Post Release',
       icon: PenLine,
     },
+    ...(['admin', 'manager'].includes(user.role)
+      ? [
+          {
+            href: '/cuet-enrollments',
+            label: 'CUET Enrollments',
+            icon: GraduationCap,
+          },
+        ]
+      : []),
+    ...(user.role === 'admin'
+      ? [
+          {
+            href: '/school-coordinators',
+            label: 'School Coordinators',
+            icon: Users,
+          },
+        ]
+      : []),
   ];
 
   return (
