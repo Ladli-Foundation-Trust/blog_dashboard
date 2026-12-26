@@ -48,7 +48,7 @@ const getReferralLink = (referralCode) =>
     ? `https://www.ladlifoundation.org/initiatives/cuet?referralCode=${referralCode}`
     : '';
 
-const emptyForm = { fullName: '', email: '', phoneNumber: '' };
+const emptyForm = { fullName: '', schoolName: '', email: '', phoneNumber: '' };
 
 const Page = () => {
   const [coordinators, setCoordinators] = useState([]);
@@ -96,6 +96,7 @@ const Page = () => {
     setEditingId(coordinator._id);
     setForm({
       fullName: coordinator.fullName || '',
+      schoolName: coordinator.schoolName || '',
       email: coordinator.email || '',
       phoneNumber: coordinator.phoneNumber || '',
     });
@@ -215,7 +216,7 @@ const Page = () => {
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <Input
-              placeholder="Search by name, email, phone or referral code"
+              placeholder="Search by name, school, email, phone or referral code"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-9"
@@ -230,6 +231,7 @@ const Page = () => {
                 <TableRow className="bg-slate-50">
                   <TableHead>S.No</TableHead>
                   <TableHead className="min-w-[180px]">Name</TableHead>
+                  <TableHead className="min-w-[180px]">School</TableHead>
                   <TableHead>Email</TableHead>
                   <TableHead>Phone</TableHead>
                   <TableHead>Referral Code</TableHead>
@@ -243,7 +245,7 @@ const Page = () => {
               <TableBody>
                 {isLoading && (
                   <TableRow>
-                    <TableCell colSpan={8} className="py-8 text-center">
+                    <TableCell colSpan={9} className="py-8 text-center">
                       Loading coordinators...
                     </TableCell>
                   </TableRow>
@@ -251,7 +253,7 @@ const Page = () => {
 
                 {!isLoading && coordinators.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={8} className="py-8 text-center">
+                    <TableCell colSpan={9} className="py-8 text-center">
                       No school coordinators found.
                     </TableCell>
                   </TableRow>
@@ -265,6 +267,11 @@ const Page = () => {
                       </TableCell>
                       <TableCell className="font-medium text-slate-950">
                         {coordinator.fullName}
+                      </TableCell>
+                      <TableCell>
+                        {coordinator.schoolName || (
+                          <span className="text-slate-400">Not set</span>
+                        )}
                       </TableCell>
                       <TableCell>{coordinator.email || '-'}</TableCell>
                       <TableCell>{coordinator.phoneNumber || '-'}</TableCell>
@@ -370,6 +377,17 @@ const Page = () => {
                   setForm((prev) => ({ ...prev, fullName: e.target.value }))
                 }
                 required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="schoolName">School Name</Label>
+              <Input
+                id="schoolName"
+                value={form.schoolName}
+                onChange={(e) =>
+                  setForm((prev) => ({ ...prev, schoolName: e.target.value }))
+                }
               />
             </div>
 

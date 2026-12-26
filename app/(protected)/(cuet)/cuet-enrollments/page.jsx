@@ -238,6 +238,7 @@ const Page = () => {
                   <TableHead>S.No</TableHead>
                   <TableHead className="min-w-[220px]">Applicant</TableHead>
                   <TableHead>Appearing Year</TableHead>
+                  <TableHead className="min-w-[180px]">School</TableHead>
                   <TableHead>Referral Code</TableHead>
                   <TableHead className="min-w-[160px]">Referred By</TableHead>
                   <TableHead>Registered On</TableHead>
@@ -247,7 +248,7 @@ const Page = () => {
               <TableBody>
                 {isLoading && (
                   <TableRow>
-                    <TableCell colSpan={7} className="py-8 text-center">
+                    <TableCell colSpan={8} className="py-8 text-center">
                       Loading CUET enrollments...
                     </TableCell>
                   </TableRow>
@@ -255,7 +256,7 @@ const Page = () => {
 
                 {!isLoading && registrations.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={7} className="py-8 text-center">
+                    <TableCell colSpan={8} className="py-8 text-center">
                       No registrations found.
                     </TableCell>
                   </TableRow>
@@ -283,6 +284,11 @@ const Page = () => {
                         </p>
                       </TableCell>
                       <TableCell>{registration.appearingYear}</TableCell>
+                      <TableCell>
+                        {registration.referralDetails?.schoolName || (
+                          <span className="text-slate-400">Unknown</span>
+                        )}
+                      </TableCell>
                       <TableCell>{registration.referralCode || '-'}</TableCell>
                       <TableCell>
                         {registration.referralDetails?.fullName || (
@@ -373,9 +379,9 @@ const Page = () => {
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-500">School ID</p>
+                  <p className="text-slate-500">School</p>
                   <p className="font-medium text-slate-950">
-                    {selected.schoolId}
+                    {selected.referralDetails?.schoolName || '-'}
                   </p>
                 </div>
                 <div>
